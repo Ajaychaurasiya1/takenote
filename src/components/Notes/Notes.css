@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.notes-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  color: #fff;
+  font-family: "Roboto", sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  gap: 10px;
+  background-color: #001F8B;
+  z-index: 5;
+}
+
+
+.group-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #0056b3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: "Roboto", sans-serif;
+  color: white;
+  text-transform: uppercase;
+}
+
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+  background: #DAE5F5;
+  padding: 20px;
+}
+
+.notes-list::-webkit-scrollbar {
+  width: 10px;
+  border-radius: 5.5px;
+  background: #000000;
+}
+
+.notes-list::-webkit-scrollbar-thumb {
+  background: #FFFFFF;
+  border-radius: 5.5px;
+}
+
+.notes-list::-webkit-scrollbar-thumb:hover {
+  background: #FFFFFF;
+}
+
+.note {
+  background: white;
+  padding: 20px 20px 10px 20px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.note-text {
+  border-radius: 10px;
+  word-spacing: 5px;
+  line-height: 1.5;
+  font-family: "Roboto", sans-serif;
+}
+
+.note-time {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: "Roboto", sans-serif;
+  color: #353535;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.small-clock {
+  font-size: 5px;
+  font-weight: 500;
+  font-family: "Roboto", sans-serif;
+  vertical-align: middle;
+  color: black;
+  background-color: black;
+  border-radius: 50%;
+}
+
+
+.note-input {
+  flex-shrink: 0;
+  display: flex;
+  position: relative;
+  border-bottom-left-radius: 6px;
+  border: 15px solid #001F8B;
+  background: #001F8B;
+}
+
+.note-input textarea {
+  flex: 1;
+  resize: none;
+  padding: 10px;
+  border-radius: 9px;
+  background-color: #FFFFFF;
+  font-size: 18px;
+  font-family: "Roboto", sans-serif;
+  height: 150px;
+  outline: none;
+}
+
+.note-input button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(100%);
+  border: none;
+  background: #007bff;
+  color: white;
+  font-size: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.note-input button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.sendActive {
+  background: blue !important;
+}
+
+
+.back-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  margin-right: 12px;
+}
+
+
+/*  Mobile */
+@media (max-width: 768px) {
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .notes-header {
+    font-size: 16px;
+    padding: 10px;
+    height: 8vh;
+  }
+
+  .notes-list {
+    padding: 15px;
+  }
+
+  .note {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .note-text {
+    font-size: 14px;
+  }
+
+  .note-input {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border: none;
+    border-bottom-left-radius: 0;
+    border: 8px solid #001F8B;
+    background: #001F8B;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+  }
+
+  .note-input textarea {
+    height: 130px;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .note-input button {
+    position: absolute;
+    transform: none;
+    margin-left: 8px;
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .back-btn {
+    display: inline-block;
+  }
+}
