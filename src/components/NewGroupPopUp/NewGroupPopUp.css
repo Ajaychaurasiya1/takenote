@@ -1,25 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-
-
 .popup-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--popup-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 999;
+  animation: fadeIn 0.25s ease both;
+  backdrop-filter: blur(4px);
 }
 
 .popup {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 12px;
+  background: var(--bg-secondary);
+  padding: 24px;
+  border-radius: 14px;
   width: 480px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 40px var(--shadow-strong);
+  border: 1px solid var(--border);
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
 .popup-title {
@@ -27,6 +29,8 @@
   font-size: 20px;
   font-weight: 500;
   font-family: "Roboto", sans-serif;
+  color: var(--text-primary);
+  transition: color var(--transition);
 }
 
 .form-group {
@@ -43,17 +47,31 @@
   font-family: "Roboto", sans-serif;
   width: 100px;
   flex-shrink: 0;
-
+  color: var(--text-primary);
+  transition: color var(--transition);
 }
 
 .popup input {
   flex: 1;
-  padding: 8px 10px;
-  border: 1px solid #ccc;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
   border-radius: 20px;
   font-size: 14px;
   font-family: "Roboto", sans-serif;
   outline: none;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow 0.2s ease;
+}
+
+.popup input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(76, 110, 245, 0.2);
+}
+
+.popup input::placeholder {
+  color: var(--text-muted);
 }
 
 .color-list {
@@ -70,11 +88,16 @@
   border-radius: 50%;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: 0.2s;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.colorCircle:hover {
+  transform: scale(1.15);
 }
 
 .colorCircle.selected {
-  border: 2px solid #333;
+  border: 2px solid var(--text-primary);
+  transform: scale(1.1);
 }
 
 .popup-actions {
@@ -83,26 +106,30 @@
 }
 
 .createBtn {
-  padding: 6px 20px;
-  background: #16008B;
-  color: #fff;
+  padding: 8px 24px;
+  background: var(--accent-btn);
+  color: var(--text-on-accent);
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
   font-family: "Roboto", sans-serif;
-  transition: 0.2s;
+  transition: background-color var(--transition), transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.popup button:hover {
-  background: #1c18a0;
+.createBtn:hover {
+  background: var(--accent-btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-strong);
 }
 
-/* responsive design for small screen */
+.createBtn:active {
+  transform: translateY(0);
+}
 
 @media (max-width: 768px) {
   .popup {
-    width: 160%;
+    width: 90%;
     max-width: 350px;
   }
 
@@ -113,13 +140,11 @@
   .color-list {
     margin-right: 5px;
     gap: 10px;
-
   }
 
   .colorCircle {
-    width: 18px;
-    height: 18px;
-
+    width: 22px;
+    height: 22px;
   }
 
   .popup input {
@@ -127,9 +152,7 @@
   }
 
   .createBtn {
-    padding-top: 15px;
-    margin-right: 100px;
     font-size: 13px;
-    padding: 8px 35px;
+    padding: 8px 28px;
   }
-} 
+}

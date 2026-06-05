@@ -1,43 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-
 .container {
   display: flex;
   height: 100vh;
-  background: #dbe6f1;
+  background: var(--bg-primary);
+  transition: background-color var(--transition);
 }
 
-.sidebar {
-  width: 300px;
-  background: #fff;
-  border-right: 1px solid #ddd;
-  padding: 0;
-  position: relative;
-  text-align: center;
-  height: 100vh;
-}
-
-.addButton {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  background: #0d2677;
-  color: white;
-  font-size: 35px;
-  font-family: "Roboto", sans-serif;
-  border: none;
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  cursor: pointer;
-  align-self: flex-end;
+.sidebar-wrapper {
+  flex-shrink: 0;
 }
 
 .notesArea {
   flex: 1;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
-
 
 .welcome {
   display: flex;
@@ -46,47 +23,221 @@
   align-items: center;
   text-align: center;
   height: 100%;
-  padding: 20px;
+  padding: 40px 24px;
+  overflow-y: auto;
+  position: relative;
+  background: var(--bg-primary);
+  transition: background-color var(--transition);
 }
 
-.mainImages {
-  width: 626px;
-  height: 313px;
+.welcome-hero {
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+
+.welcome-icon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--icon-gradient-start) 0%, var(--icon-gradient-end) 100%);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px var(--shadow-strong);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.welcome-icon-note {
+  font-size: 56px;
+  line-height: 1;
 }
 
 .welcome h1 {
-  padding: 8px;
   font-size: 40px;
-  letter-spacing: 2%;
+  letter-spacing: 0.02em;
   font-weight: bold;
   font-family: "Roboto", sans-serif;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  transition: color var(--transition);
 }
 
-.welcome p {
+.welcome-tagline {
   font-size: 18px;
-  font-weight: 420;
-  display: flex;
-  margin: 0;
+  font-weight: 400;
   font-family: "Roboto", sans-serif;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  transition: color var(--transition);
 }
 
+.welcome-content {
+  max-width: 560px;
+  text-align: left;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 16px var(--shadow);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
 
+.welcome-content h2 {
+  font-size: 22px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  text-align: center;
+  transition: color var(--transition);
+}
 
-.encrypt {
-  position: absolute;
-  bottom: 15px;
+.welcome-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.welcome-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.step-number {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: var(--accent-btn);
+  color: var(--text-on-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "Roboto", sans-serif;
+  transition: background-color var(--transition), transform 0.2s ease;
+}
+
+.welcome-steps li:hover .step-number {
+  transform: scale(1.1);
+}
+
+.welcome-steps li strong {
+  display: block;
+  font-size: 16px;
+  font-family: "Roboto", sans-serif;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  transition: color var(--transition);
+}
+
+.welcome-steps li p {
   font-size: 14px;
   font-family: "Roboto", sans-serif;
-  color: #292929;
-  left: 50%;
-  transform: translateX(-45%);
-  text-align: center;
-  margin-left: 100px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  transition: color var(--transition);
 }
 
+.inline-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--accent-btn);
+  color: var(--text-on-accent);
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 500;
+  vertical-align: middle;
+  transition: transform 0.2s ease, background-color var(--transition);
+}
 
+.welcome-cta {
+  display: block;
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--accent-btn);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: "Roboto", sans-serif;
+  cursor: pointer;
+  transition: background-color var(--transition), transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-/* Mobile */
+.welcome-cta:hover {
+  background: var(--accent-btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-strong);
+}
+
+.welcome-cta:active {
+  transform: translateY(0);
+}
+
+.welcome-hint {
+  font-size: 16px;
+  font-family: "Roboto", sans-serif;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 20px;
+  text-align: center;
+  transition: color var(--transition);
+}
+
+.welcome-tips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.welcome-tips li {
+  font-size: 14px;
+  font-family: "Roboto", sans-serif;
+  color: var(--text-secondary);
+  padding-left: 24px;
+  position: relative;
+  line-height: 1.5;
+  transition: color var(--transition), transform 0.2s ease;
+}
+
+.welcome-tips li:hover {
+  transform: translateX(4px);
+}
+
+.welcome-tips li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.welcome-footer {
+  font-size: 13px;
+  font-family: "Roboto", sans-serif;
+  color: var(--text-muted);
+  margin-top: 8px;
+  transition: color var(--transition);
+}
+
 @media (max-width: 768px) {
   .container {
     flex-direction: column;
@@ -96,33 +247,35 @@
     display: none;
   }
 
-
-  .sidebar {
-    width: 100%;
-    height: 100vh;
-  }
-
-  .notesArea {
-    width: 100%;
-    height: 100vh;
+  .welcome {
+    padding: 24px 16px;
+    justify-content: flex-start;
+    padding-top: 48px;
   }
 
   .welcome h1 {
-    font-size: 24px;
+    font-size: 28px;
   }
 
-  .welcome p {
-    font-size: 14px;
+  .welcome-tagline {
+    font-size: 15px;
   }
 
-  .mainImages {
-    width: 90%;
-    height: auto;
+  .welcome-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
   }
 
-  .encrypt {
-    font-size: 14px;
-    margin-top: 70px;
-    position: absolute;
+  .welcome-icon-note {
+    font-size: 42px;
+  }
+
+  .welcome-content {
+    padding: 20px;
+  }
+
+  .welcome-content h2 {
+    font-size: 18px;
   }
 }
